@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { FiUser } from "react-icons/fi";
 
 function AccountButton({ className = "", full = false }) {

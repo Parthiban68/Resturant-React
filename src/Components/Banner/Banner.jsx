@@ -57,8 +57,8 @@ function Banner() {
               data-aos-delay="150"
               className="mt-4 text-muted text-lg leading-relaxed"
             >
-              A few favorites from this week's menu. Simple ingredients,
-              balanced flavors, and nothing you can't pronounce.
+              A few favorites from this week&apos;s menu. Simple ingredients,
+              balanced flavors, and nothing you can&apos;t pronounce.
             </p>
           </div>
           <a

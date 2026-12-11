@@ -1,5 +1,4 @@
 import { hero } from "../../assets/Image/Image";
-import HeroButton from "../Buttons/HeroButton";
 import { FiStar, FiMapPin, FiArrowRight, FiClock } from "react-icons/fi";
 
 const stats = [
@@ -135,7 +134,7 @@ function Hero() {
                   loading="lazy"
                 />
                 <div>
-                  <p className="text-sm font-semibold text-ink">Today's special</p>
+                  <p className="text-sm font-semibold text-ink">Today&apos;s special</p>
                   <p className="text-xs text-muted">Rainbow nourish bowl</p>
                 </div>
               </div>

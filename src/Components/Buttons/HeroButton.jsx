@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { FaArrowRight } from "react-icons/fa";
 
 function HeroButton({ children = "Explore Menu", onClick, className = "" }) {
