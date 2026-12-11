@@ -1,12 +1,14 @@
-import React from 'react'
-import { FaUser } from "react-icons/fa"
+﻿import { FiUser } from "react-icons/fi";
 
-function AccoutButton() {
+function AccountButton({ className = "", full = false }) {
   return (
-    <div>
-         <button className='flex justify-center items-center gap-2 bg-primary text-xl h-[40px] text-white px-5 py-2 hover:scale-105 duration-300'><FaUser/>Signin</button>
-    </div>
-  )
+    <button
+      className={`inline-flex items-center justify-center gap-2 rounded-full border border-brand text-brand font-semibold px-5 py-2.5 hover:bg-brand hover:text-white transition-colors duration-300 ${full ? "w-full" : ""} ${className}`}
+    >
+      <FiUser className="text-base" />
+      <span>Sign in</span>
+    </button>
+  );
 }
 
-export default AccoutButton
+export default AccountButton;

@@ -1,47 +1,89 @@
-import React from 'react'
-import { link,dropdown } from '../../utils/link'
-import { FaCaretDown } from "react-icons/fa"
-import AccoutButton from '../Buttons/AccoutButton'
+﻿import { useState, useEffect } from "react";
+import { navLinks } from "../../utils/link";
+import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
+import { FiPhone } from "react-icons/fi";
+import AccountButton from "../Buttons/AccoutButton";
 
 function Navbar() {
-  return (
-    <div data-aos="fade-down" data-aos-delay="500" className='bg-white shadow-md'>
-        <div className='container flex justify-between py-4 sm:py-3'>
-            <div className='font-bold'>
-                Logo
-            </div>
-            <div>
-                <ul className='flex items-center gap-10'>
-                    {link.map((links)=>(
-                        <li key={links.id}>
-                            <a href={links.path} className='inline-block hover:text-primary text-xl font-semibold'>{links.name}</a>
-                        </li>
-                    ))}
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-                    <li className='cursor-pointer group'>
-                        <a href="/#" className='inline-block hover:text-primary text-xl font-semibold'>
-                        <div className='flex items-center gap-[2px] py-2'>
-                        Cateogory<span><FaCaretDown className='group-hover:rotate-180 duration-300'/></span>
-                        </div>
-                        </a>
-                        <div className='absolute z-[9999] hidden group-hover:block w-[200px] bg-white text-black shadow-md rounded-md p-3'>
-                            <ul>
-                                {dropdown.map((data)=>(
-                                    <li key={data.id}>
-                                        <a href={data.path} className='text-xl inline-block w-full rounded-md p-2 xl:py-5 hover:bg-primary/20'>{data.name}</a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </li>
-                    <li>
-                        <AccoutButton/>
-                    </li>
-                </ul>
-            </div>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-cream/95 backdrop-blur-md shadow-sm" : "bg-transparent"
+      }`}
+    >
+      <div className="container flex items-center justify-between py-4 lg:py-5">
+        <a href="#home" className="flex items-center gap-2.5">
+          <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand text-white font-display text-lg leading-none">
+            g
+          </span>
+          <span className="font-display text-2xl font-bold text-ink tracking-tight">
+            Good<span className="text-brand">Food</span>
+          </span>
+        </a>
+
+        <nav className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={link.href}
+              className="text-[15px] font-medium text-muted hover:text-brand transition-colors duration-200"
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex items-center gap-5">
+          <a
+            href="tel:+15551234567"
+            className="hidden lg:inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-brand transition-colors"
+          >
+            <FiPhone className="text-brand" />
+            <span>(555) 123-4567</span>
+          </a>
+          <AccountButton />
         </div>
-    </div>
-  )
+
+        <button
+          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-brand/5 transition-colors"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          {open ? <HiX className="text-2xl" /> : <HiOutlineMenuAlt3 className="text-2xl" />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="md:hidden border-t border-line bg-cream/98 backdrop-blur-md">
+          <nav className="container py-5 flex flex-col gap-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="py-3 text-base font-medium text-ink hover:text-brand transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+            <div className="pt-4 mt-2 border-t border-line">
+              <AccountButton full />
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
 }
 
-export default Navbar
+export default Navbar;

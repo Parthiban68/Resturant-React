@@ -1,5 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Ephesis&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-ink bg-cream antialiased;
+  }
+  ::selection {
+    background: #dceee6;
+    color: #1E2B24;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] uppercase text-brand;
+  }
+  .section-label::before {
+    content: "";
+    @apply inline-block w-8 h-[2px] bg-brand rounded-full;
+  }
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl leading-tight text-ink;
+  }
+}
