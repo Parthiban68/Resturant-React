@@ -1,3 +1,3 @@
-﻿export default function Popup() {
+export default function Popup() {
   return null;
 }

@@ -1,22 +1,22 @@
-﻿import { FiPhone, FiMail, FiMapPin, FiArrowUpRight } from "react-icons/fi";
+import { FiPhone, FiMail, FiMapPin, FiArrowUpRight } from "react-icons/fi";
 import { FaInstagram, FaFacebookF, FaXTwitter } from "react-icons/fa6";
 
 const footerLinks = [
   {
     title: "Company",
     links: [
-      { label: "About us", href: "#about" },
       { label: "Our menu", href: "#menu" },
-      { label: "Why choose us", href: "#why" },
-      { label: "Careers", href: "#" },
+      { label: "How it works", href: "#how" },
+      { label: "Plans", href: "#plans" },
+      { label: "Our story", href: "#about" },
     ],
   },
   {
     title: "Support",
     links: [
-      { label: "Help center", href: "#" },
-      { label: "Delivery info", href: "#" },
-      { label: "Terms & conditions", href: "#" },
+      { label: "FAQs", href: "#faq" },
+      { label: "Contact us", href: "#contact" },
+      { label: "Delivery info", href: "#how" },
       { label: "Privacy policy", href: "#" },
     ],
   },
@@ -38,7 +38,7 @@ function Footer() {
             </a>
             <p className="mt-5 text-white/65 leading-relaxed max-w-sm">
               Fresh, healthy meals crafted with care and delivered to your door.
-              Eat well, feel good, every single day.
+              Good food, made for real life.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {[
@@ -108,7 +108,7 @@ function Footer() {
             </ul>
 
             <div className="mt-6">
-              <p className="text-sm text-white/50 mb-3">Subscribe for fresh updates</p>
+              <p className="text-sm text-white/50 mb-3">Get weekly menu updates</p>
               <form
                 onSubmit={(e) => e.preventDefault()}
                 className="flex items-center gap-2"

@@ -1,34 +1,41 @@
-﻿import { apple, kiwi, lemon, tomato } from "../../assets/Image/Image";
 import { FiArrowUpRight } from "react-icons/fi";
 
-const items = [
+const meals = [
   {
-    name: "Seasonal Fruits",
-    desc: "Hand-picked, naturally sweet, and packed with vitamins.",
-    image: apple,
-    tag: "Fresh pick",
-    tint: "bg-[#FDF1E8]",
+    name: "Avocado Green Bowl",
+    desc: "Quinoa, avocado, kale, cucumber & herb dressing.",
+    price: "$14",
+    kcal: "420 kcal",
+    tag: "Bestseller",
+    image:
+      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=800&fit=crop&auto=format&q=75",
   },
   {
-    name: "Garden Vegetables",
-    desc: "Crisp, organic greens sourced from local farms daily.",
-    image: tomato,
-    tag: "Farm to table",
-    tint: "bg-[#EDF6EF]",
+    name: "Berry Protein Bowl",
+    desc: "Greek yogurt, wild berries, granola & honey drizzle.",
+    price: "$12",
+    kcal: "350 kcal",
+    tag: "Breakfast",
+    image:
+      "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&h=800&fit=crop&auto=format&q=75",
   },
   {
-    name: "Fresh Citrus",
-    desc: "Bright, zesty flavors to energize your every morning.",
-    image: lemon,
-    tag: "Vitamin C",
-    tint: "bg-[#FBF6E3]",
+    name: "Salmon Nourish Plate",
+    desc: "Grilled salmon, roasted veg, lemon & brown rice.",
+    price: "$18",
+    kcal: "540 kcal",
+    tag: "High protein",
+    image:
+      "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&h=800&fit=crop&auto=format&q=75",
   },
   {
-    name: "Exotic Picks",
-    desc: "Discover unique tastes from around the world.",
-    image: kiwi,
-    tag: "New",
-    tint: "bg-[#F2F7E8]",
+    name: "Garden Fresh Salad",
+    desc: "Seasonal greens, cherry tomato, seeds & citrus vinaigrette.",
+    price: "$11",
+    kcal: "280 kcal",
+    tag: "Light",
+    image:
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&h=800&fit=crop&auto=format&q=75",
   },
 ];
 
@@ -39,60 +46,69 @@ function Banner() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div className="max-w-xl">
             <p data-aos="fade-up" className="section-label mb-4">
-              Our menu
+              Popular picks
             </p>
             <h2 data-aos="fade-up" data-aos-delay="100" className="section-title">
-              Taste the <span className="text-brand italic">healthy</span>{" "}
-              difference.
+              Made fresh.{" "}
+              <span className="text-brand italic">Loved always.</span>
             </h2>
             <p
               data-aos="fade-up"
               data-aos-delay="150"
               className="mt-4 text-muted text-lg leading-relaxed"
             >
-              Wholesome ingredients, thoughtfully prepared. Every dish is built
-              around flavor, balance, and the good stuff your body loves.
+              A few favorites from this week's menu. Simple ingredients,
+              balanced flavors, and nothing you can't pronounce.
             </p>
           </div>
           <a
             data-aos="fade-up"
             data-aos-delay="200"
-            href="#about"
+            href="#plans"
             className="inline-flex items-center gap-2 text-brand font-semibold hover:gap-3 transition-all duration-300 self-start md:self-auto"
           >
-            Learn our story <FiArrowUpRight className="text-lg" />
+            View all plans <FiArrowUpRight className="text-lg" />
           </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {items.map((item, i) => (
+          {meals.map((meal, i) => (
             <article
-              key={item.name}
+              key={meal.name}
               data-aos="fade-up"
-              data-aos-delay={100 + i * 100}
-              className="group bg-cream rounded-3xl p-6 border border-line/60 hover:shadow-card hover:-translate-y-1 transition-all duration-300"
+              data-aos-delay={80 + i * 80}
+              className="group bg-cream rounded-3xl overflow-hidden border border-line/60 hover:shadow-card hover:-translate-y-1 transition-all duration-300"
             >
-              <div className="flex items-start justify-between mb-6">
-                <span className="inline-block text-xs font-semibold tracking-wide uppercase text-brand bg-brand-light px-3 py-1.5 rounded-full">
-                  {item.tag}
-                </span>
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-line text-muted group-hover:bg-brand group-hover:text-white group-hover:border-brand transition-all duration-300">
-                  <FiArrowUpRight />
-                </span>
-              </div>
-              <div
-                className={`${item.tint} rounded-2xl h-44 flex items-center justify-center mb-6 overflow-hidden`}
-              >
+              <div className="relative overflow-hidden aspect-[4/4.5]">
                 <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-32 h-32 object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-500"
+                  src={meal.image}
+                  alt={meal.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                 />
+                <div className="absolute top-4 left-4 flex items-center gap-2">
+                  <span className="inline-block text-[11px] font-semibold tracking-wide uppercase text-ink bg-white/92 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                    {meal.tag}
+                  </span>
+                </div>
               </div>
-              <h3 className="font-display text-xl font-semibold text-ink mb-2">
-                {item.name}
-              </h3>
-              <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
+              <div className="p-5">
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="font-display text-xl font-semibold text-ink leading-snug">
+                    {meal.name}
+                  </h3>
+                  <span className="text-brand font-semibold text-[15px] whitespace-nowrap pt-1">
+                    {meal.price}
+                  </span>
+                </div>
+                <p className="text-sm text-muted leading-relaxed">{meal.desc}</p>
+                <div className="mt-4 pt-4 border-t border-line/70 flex items-center justify-between">
+                  <span className="text-xs font-medium text-muted">{meal.kcal}</span>
+                  <button className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all duration-200">
+                    Add to plan <FiArrowUpRight />
+                  </button>
+                </div>
+              </div>
             </article>
           ))}
         </div>

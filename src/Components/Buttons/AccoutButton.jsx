@@ -1,4 +1,4 @@
-﻿import { FiUser } from "react-icons/fi";
+import { FiUser } from "react-icons/fi";
 
 function AccountButton({ className = "", full = false }) {
   return (

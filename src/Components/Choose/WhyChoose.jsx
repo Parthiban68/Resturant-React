@@ -1,35 +1,35 @@
-﻿import { FiTruck, FiHeart, FiSun, FiClock } from "react-icons/fi";
+import { FiTruck, FiHeart, FiSun, FiShield } from "react-icons/fi";
 
 const features = [
   {
     icon: FiSun,
     title: "Fresh & Natural",
-    desc: "We source seasonal produce from trusted local farms every single morning.",
+    desc: "Seasonal produce from trusted local farms, picked at its peak.",
   },
   {
     icon: FiHeart,
     title: "Made with Care",
-    desc: "Every meal is crafted by chefs who believe healthy food should taste amazing.",
+    desc: "Chef-crafted recipes balanced by nutritionists, never by compromise.",
   },
   {
     icon: FiTruck,
     title: "Fast Delivery",
-    desc: "From our kitchen to your door in under 30 minutes, fresh and ready to enjoy.",
+    desc: "From our kitchen to your door in under 30 minutes, still fresh.",
   },
   {
-    icon: FiClock,
-    title: "Easy to Order",
-    desc: "A simple menu, flexible plans, and delivery that fits your schedule.",
+    icon: FiShield,
+    title: "Quality You Trust",
+    desc: "Transparent ingredients, clean labels, and eco-friendly packaging.",
   },
 ];
 
 function WhyChoose() {
   return (
-    <section id="why" className="py-20 lg:py-28 bg-brand-50">
+    <section className="py-20 lg:py-28 bg-brand-50">
       <div className="container">
         <div className="max-w-2xl mx-auto text-center mb-14">
           <p data-aos="fade-up" className="section-label justify-center mb-4">
-            Why choose us
+            Why GoodFood
           </p>
           <h2 data-aos="fade-up" data-aos-delay="100" className="section-title">
             Good food, <span className="text-brand italic">good mood.</span>

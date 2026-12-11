@@ -1,4 +1,4 @@
-﻿import { FaArrowRight } from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
 
 function HeroButton({ children = "Explore Menu", onClick, className = "" }) {
   return (

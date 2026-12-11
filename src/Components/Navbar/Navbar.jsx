@@ -1,8 +1,7 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { navLinks } from "../../utils/link";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
-import { FiPhone } from "react-icons/fi";
-import AccountButton from "../Buttons/AccoutButton";
+import { FiArrowRight } from "react-icons/fi";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
@@ -17,7 +16,7 @@ function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-cream/95 backdrop-blur-md shadow-sm" : "bg-transparent"
+        scrolled ? "bg-cream/95 backdrop-blur-md shadow-sm" : "bg-cream/80 backdrop-blur-sm"
       }`}
     >
       <div className="container flex items-center justify-between py-4 lg:py-5">
@@ -43,14 +42,16 @@ function Navbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-5">
-          <a
-            href="tel:+15551234567"
-            className="hidden lg:inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-brand transition-colors"
-          >
-            <FiPhone className="text-brand" />
-            <span>(555) 123-4567</span>
+          <a href="#plans" className="text-[15px] font-semibold text-ink hover:text-brand transition-colors">
+            Sign in
           </a>
-          <AccountButton />
+          <a
+            href="#menu"
+            className="inline-flex items-center gap-2 bg-brand text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-dark transition-colors duration-300"
+          >
+            Order now
+            <FiArrowRight className="text-sm" />
+          </a>
         </div>
 
         <button
@@ -76,9 +77,13 @@ function Navbar() {
                 {link.name}
               </a>
             ))}
-            <div className="pt-4 mt-2 border-t border-line">
-              <AccountButton full />
-            </div>
+            <a
+              href="#menu"
+              onClick={() => setOpen(false)}
+              className="mt-3 inline-flex items-center justify-center gap-2 bg-brand text-white px-5 py-3 rounded-full font-semibold"
+            >
+              Order now <FiArrowRight />
+            </a>
           </nav>
         </div>
       )}
