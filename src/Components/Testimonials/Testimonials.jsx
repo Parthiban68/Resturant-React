@@ -1,4 +1,5 @@
-import { FiStar } from "react-icons/fi";
+import { useState } from "react";
+import { FiStar, FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
 const reviews = [
   {
@@ -7,7 +8,7 @@ const reviews = [
     name: "Sarah Mitchell",
     role: "Busy professional",
     avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face&auto=format&q=70",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=face&auto=format&q=70",
     rating: 5,
   },
   {
@@ -16,7 +17,7 @@ const reviews = [
     name: "James Okonkwo",
     role: "Dad of two",
     avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face&auto=format&q=70",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=face&auto=format&q=70",
     rating: 5,
   },
   {
@@ -25,78 +26,106 @@ const reviews = [
     name: "Leila Haddad",
     role: "Fitness coach",
     avatar:
-      "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&h=120&fit=crop&crop=face&auto=format&q=70",
+      "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=160&h=160&fit=crop&crop=face&auto=format&q=70",
     rating: 5,
   },
 ];
 
 function Testimonials() {
+  const [index, setIndex] = useState(0);
+  const review = reviews[index];
+
+  const go = (dir) =>
+    setIndex((prev) => (prev + dir + reviews.length) % reviews.length);
+
   return (
-    <section id="reviews" className="py-20 lg:py-28 bg-white">
+    <section id="reviews" className="bg-paper py-20 lg:py-28">
       <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end mb-14">
-          <div className="lg:col-span-7">
-            <p data-aos="fade-up" className="section-label mb-4">
-              Loved by locals
-            </p>
-            <h2 data-aos="fade-up" data-aos-delay="100" className="section-title max-w-2xl">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5" data-aos="fade-right">
+            <p className="section-label mb-4">Loved by locals</p>
+            <h2 className="section-title">
               Real people.{" "}
-              <span className="text-brand italic">Real good food.</span>
+              <span className="italic text-brand">Real good food.</span>
             </h2>
-          </div>
-          <div
-            data-aos="fade-up"
-            data-aos-delay="150"
-            className="lg:col-span-5 lg:flex lg:justify-end"
-          >
-            <div className="inline-flex items-center gap-4 bg-cream rounded-2xl px-6 py-4 border border-line/60">
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
+              Over 2,000 neighbours have made GoodFood part of their week. Here&apos;s
+              what they have to say.
+            </p>
+
+            <div className="mt-8 inline-flex items-center gap-4 rounded-2xl border border-line/70 bg-brand-50 px-6 py-4">
+              <p className="font-display text-4xl font-semibold leading-none text-ink">
+                4.9
+              </p>
+              <div className="h-10 w-px bg-line" />
               <div>
-                <p className="font-display text-3xl font-bold text-ink leading-none">4.9</p>
-                <p className="text-xs text-muted mt-1">Average rating</p>
-              </div>
-              <div className="w-px h-10 bg-line" />
-              <div>
-                <div className="flex items-center gap-1 text-accent">
+                <div className="flex items-center gap-1 text-gold">
                   {[...Array(5)].map((_, i) => (
-                    <FiStar key={i} className="w-4 h-4 fill-current" />
+                    <FiStar key={i} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
-                <p className="text-xs text-muted mt-1.5">Based on 2,000+ reviews</p>
+                <p className="mt-1.5 text-xs text-muted">Based on 2,000+ reviews</p>
+              </div>
+            </div>
+
+            <div className="mt-8 flex items-center gap-3">
+              <button
+                onClick={() => go(-1)}
+                aria-label="Previous review"
+                className="grid h-12 w-12 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-brand hover:bg-brand hover:text-cream"
+              >
+                <FiArrowLeft />
+              </button>
+              <button
+                onClick={() => go(1)}
+                aria-label="Next review"
+                className="grid h-12 w-12 place-items-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-brand hover:bg-brand hover:text-cream"
+              >
+                <FiArrowRight />
+              </button>
+              <div className="ml-2 flex items-center gap-1.5">
+                {reviews.map((_, i) => (
+                  <span
+                    key={i}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === index ? "w-6 bg-ember" : "w-1.5 bg-line"
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map((r, i) => (
-            <article
-              key={r.name}
-              data-aos="fade-up"
-              data-aos-delay={100 + i * 100}
-              className="bg-cream rounded-3xl p-8 border border-line/60 flex flex-col"
+          <div className="lg:col-span-7" data-aos="fade-left" data-aos-delay="100">
+            <figure
+              key={index}
+              className="relative overflow-hidden rounded-[2rem] border border-line/70 bg-white p-8 shadow-soft animate-pop-in sm:p-10"
             >
-              <div className="flex items-center gap-1 text-accent mb-5">
-                {[...Array(r.rating)].map((_, i) => (
-                  <FiStar key={i} className="w-4 h-4 fill-current" />
+              <span className="pointer-events-none absolute -right-2 -top-8 font-display text-[9rem] leading-none text-brand/10">
+                &rdquo;
+              </span>
+              <div className="flex items-center gap-1 text-gold">
+                {[...Array(review.rating)].map((_, i) => (
+                  <FiStar key={i} className="h-5 w-5 fill-current" />
                 ))}
               </div>
-              <p className="text-ink leading-relaxed text-[15px] flex-1">
-                “{r.quote}”
-              </p>
-              <div className="mt-7 pt-6 border-t border-line/70 flex items-center gap-4">
+              <blockquote className="relative mt-6 font-display text-2xl font-medium leading-snug text-ink sm:text-[1.75rem]">
+                &ldquo;{review.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-8 flex items-center gap-4 border-t border-line pt-6">
                 <img
-                  src={r.avatar}
-                  alt={r.name}
+                  src={review.avatar}
+                  alt={review.name}
                   loading="lazy"
-                  className="w-12 h-12 rounded-full object-cover"
+                  className="h-14 w-14 rounded-full object-cover"
                 />
                 <div>
-                  <p className="font-semibold text-ink text-[15px]">{r.name}</p>
-                  <p className="text-sm text-muted">{r.role}</p>
+                  <p className="font-semibold text-ink">{review.name}</p>
+                  <p className="text-sm text-muted">{review.role}</p>
                 </div>
-              </div>
-            </article>
-          ))}
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>

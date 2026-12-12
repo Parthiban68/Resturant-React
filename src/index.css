@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,23 +9,48 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply font-sans text-ink bg-cream antialiased;
+    @apply font-sans text-ink bg-white antialiased;
   }
   ::selection {
-    background: #dceee6;
-    color: #1E2B24;
+    background: rgba(233, 179, 74, 0.45);
+    color: #16241b;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
   }
 }
 
 @layer components {
   .section-label {
-    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] uppercase text-brand;
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-ember;
   }
   .section-label::before {
     content: "";
-    @apply inline-block w-8 h-[2px] bg-brand rounded-full;
+    @apply inline-block h-px w-6 bg-ember rounded-full;
   }
   .section-title {
-    @apply font-display text-3xl sm:text-4xl lg:text-5xl leading-tight text-ink;
+    @apply font-display text-4xl leading-[1.04] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.4rem];
+    font-weight: 600;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-[15px] font-semibold text-cream shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-dark;
+  }
+  .btn-ember {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ember px-7 py-3.5 text-[15px] font-semibold text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-ember-dark;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-7 py-3.5 text-[15px] font-semibold text-ink transition-all duration-300 hover:border-ink hover:bg-ink hover:text-cream;
+  }
+  .card-surface {
+    @apply rounded-[1.75rem] border border-line/70 bg-paper;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

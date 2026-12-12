@@ -1,17 +1,17 @@
-import { FiMapPin, FiSliders, FiSmile } from "react-icons/fi";
+import { FiSliders, FiTruck, FiSmile, FiCheck } from "react-icons/fi";
 
 const steps = [
   {
     icon: FiSliders,
     step: "01",
-    title: "Choose your meals",
-    desc: "Browse the weekly menu and pick dishes that match your taste and goals.",
+    title: "Build your week",
+    desc: "Pick dishes that match your taste and goals. Filter by diet, protein, or mood.",
   },
   {
-    icon: FiMapPin,
+    icon: FiTruck,
     step: "02",
     title: "We cook & deliver",
-    desc: "Everything is prepared fresh and brought to your door, right on schedule.",
+    desc: "Everything is prepared fresh the same day and brought to your door, right on schedule.",
   },
   {
     icon: FiSmile,
@@ -23,95 +23,120 @@ const steps = [
 
 function HowItWorks() {
   return (
-    <section id="how" className="py-20 lg:py-28 bg-cream overflow-hidden">
-      <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="relative" data-aos="fade-right">
-            <div className="absolute -top-5 -left-5 w-36 h-36 bg-brand/10 rounded-full blur-2xl" />
-            <div className="absolute -bottom-4 right-10 w-28 h-28 bg-accent/25 rounded-full blur-2xl" />
-            <div className="relative rounded-[2rem] overflow-hidden border border-line/60 shadow-soft bg-[#E6ECE3]">
-              <img
-                src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&h=1200&fit=crop&auto=format&q=75"
-                alt="Fresh ingredients prepared in a bright kitchen"
-                loading="lazy"
-                className="w-full h-[420px] sm:h-[500px] lg:h-[600px] object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 sm:right-auto">
-                <div className="inline-flex items-center gap-4 bg-white/95 backdrop-blur-sm rounded-2xl px-5 py-4 shadow-card">
-                  <div className="flex -space-x-2">
-                    <img
-                      src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=100&h=100&fit=crop&auto=format&q=70"
-                      alt=""
-                      className="w-9 h-9 rounded-full object-cover border-2 border-white"
-                      loading="lazy"
-                    />
-                    <img
-                      src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=100&h=100&fit=crop&auto=format&q=70"
-                      alt=""
-                      className="w-9 h-9 rounded-full object-cover border-2 border-white"
-                      loading="lazy"
-                    />
-                    <img
-                      src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=100&h=100&fit=crop&auto=format&q=70"
-                      alt=""
-                      className="w-9 h-9 rounded-full object-cover border-2 border-white"
-                      loading="lazy"
-                    />
+    <section
+      id="how"
+      className="relative overflow-hidden bg-brand-deep py-20 text-cream lg:py-28"
+    >
+      <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-brand/30 blur-3xl" />
+      <div className="pointer-events-none absolute -right-10 bottom-0 h-64 w-64 rounded-full bg-ember/15 blur-3xl" />
+
+      <div className="container relative grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p data-aos="fade-up" className="section-label mb-4">
+            How it works
+          </p>
+          <h2
+            data-aos="fade-up"
+            data-aos-delay="80"
+            className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-cream sm:text-5xl"
+          >
+            Healthy eating,{" "}
+            <span className="italic text-gold">made effortless.</span>
+          </h2>
+          <p
+            data-aos="fade-up"
+            data-aos-delay="140"
+            className="mt-5 max-w-lg text-lg leading-relaxed text-cream/65"
+          >
+            Three simple steps between you and a better meal. We handle the
+            planning, shopping, and cooking — you just enjoy.
+          </p>
+
+          <div className="mt-10 space-y-2">
+            {steps.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <div
+                  key={s.step}
+                  data-aos="fade-up"
+                  data-aos-delay={150 + i * 90}
+                  className="group relative flex gap-5 rounded-3xl border border-transparent p-4 transition-colors hover:border-cream/10 hover:bg-cream/[0.04]"
+                >
+                  <div className="relative flex flex-col items-center">
+                    <span className="grid h-14 w-14 flex-shrink-0 place-items-center rounded-2xl bg-cream/5 text-gold transition-colors group-hover:bg-ember group-hover:text-white">
+                      <Icon className="text-xl" />
+                    </span>
+                    {i < steps.length - 1 && (
+                      <span className="mt-2 w-px flex-1 bg-cream/10" />
+                    )}
                   </div>
-                  <div>
-                    <p className="text-sm font-semibold text-ink">Made fresh daily</p>
-                    <p className="text-xs text-muted">From our kitchen to you</p>
+                  <div className="pb-4">
+                    <span className="font-display text-sm font-semibold text-gold">
+                      Step {s.step}
+                    </span>
+                    <h3 className="mt-1 font-display text-2xl font-semibold text-cream">
+                      {s.title}
+                    </h3>
+                    <p className="mt-1.5 max-w-md text-[15px] leading-relaxed text-cream/60">
+                      {s.desc}
+                    </p>
                   </div>
                 </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="relative" data-aos="fade-left" data-aos-delay="120">
+          <div className="relative overflow-hidden rounded-[2rem] border border-cream/10">
+            <img
+              src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&h=1200&fit=crop&auto=format&q=75"
+              alt="Fresh ingredients being prepared in a bright kitchen"
+              loading="lazy"
+              className="h-[420px] w-full object-cover sm:h-[520px] lg:h-[600px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/80 via-transparent to-transparent" />
+          </div>
+
+          <div className="absolute -left-2 bottom-16 w-64 rounded-3xl border border-line/70 bg-paper p-5 text-ink shadow-lift sm:left-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-brand text-cream">
+                  <FiTruck className="text-sm" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold leading-tight">Order #GF-2043</p>
+                  <p className="text-[11px] text-muted">On the way · 12 min</p>
+                </div>
               </div>
+              <span className="rounded-full bg-brand-light px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-brand">
+                Live
+              </span>
+            </div>
+            <div className="mt-4 flex items-center justify-between">
+              {["Kitchen", "Driver", "Door"].map((label, i) => (
+                <div key={label} className="flex flex-1 flex-col items-center">
+                  <span
+                    className={`grid h-6 w-6 place-items-center rounded-full text-[10px] font-bold ${
+                      i <= 1 ? "bg-ember text-white" : "bg-cream text-muted"
+                    }`}
+                  >
+                    <FiCheck />
+                  </span>
+                  <span className="mt-1.5 text-[10px] font-medium text-muted">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-cream">
+              <div className="h-full w-2/3 rounded-full bg-ember" />
             </div>
           </div>
 
-          <div data-aos="fade-left" data-aos-delay="100">
-            <p className="section-label mb-4">How it works</p>
-            <h2 className="section-title max-w-lg">
-              Healthy eating,{" "}
-              <span className="text-brand italic">made easy.</span>
-            </h2>
-            <p className="mt-5 text-muted text-lg leading-relaxed max-w-lg">
-              Three simple steps between you and a better meal. We handle the
-              planning, shopping, and cooking.
-            </p>
-
-            <div className="mt-10 space-y-7">
-              {steps.map((s, i) => {
-                const Icon = s.icon;
-                return (
-                  <div
-                    key={s.step}
-                    data-aos="fade-up"
-                    data-aos-delay={150 + i * 100}
-                    className="flex gap-5"
-                  >
-                    <div className="flex flex-col items-center">
-                      <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-line/70 text-brand shadow-sm flex-shrink-0">
-                        <Icon className="text-xl" />
-                      </span>
-                      {i < steps.length - 1 && (
-                        <span className="w-px flex-1 bg-line mt-3" />
-                      )}
-                    </div>
-                    <div className="pb-7 last:pb-0">
-                      <p className="text-xs font-semibold tracking-[0.16em] uppercase text-brand/70 mb-1.5">
-                        Step {s.step}
-                      </p>
-                      <h3 className="font-display text-xl font-semibold text-ink mb-2">
-                        {s.title}
-                      </h3>
-                      <p className="text-muted leading-relaxed text-[15px] max-w-md">
-                        {s.desc}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="absolute right-4 top-6 rounded-2xl bg-gold px-4 py-3 text-brand-deep shadow-card">
+            <p className="font-display text-2xl font-semibold leading-none">30</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest">min or less</p>
           </div>
         </div>
       </div>

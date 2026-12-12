@@ -1,25 +1,35 @@
+import { FaAsterisk } from "react-icons/fa6";
+
 const items = [
-  { label: "Locally sourced", note: "From trusted farms" },
-  { label: "Nutritionist-approved", note: "Balanced every meal" },
-  { label: "Eco packaging", note: "Kind to the planet" },
-  { label: "Flexible plans", note: "Skip or cancel anytime" },
+  "Locally sourced",
+  "Nutritionist-approved",
+  "Zero preservatives",
+  "Eco packaging",
+  "Chef-crafted daily",
+  "Pause anytime",
 ];
+
+function Row() {
+  return (
+    <div className="flex items-center gap-8 pr-8">
+      {items.map((item) => (
+        <div key={item} className="flex items-center gap-8">
+          <span className="whitespace-nowrap font-display text-lg font-medium tracking-tight text-cream/90 sm:text-xl">
+            {item}
+          </span>
+          <FaAsterisk className="h-3.5 w-3.5 flex-shrink-0 text-gold" />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function TrustStrip() {
   return (
-    <div className="border-y border-line bg-white/70">
-      <div className="container py-5">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
-          {items.map((item) => (
-            <div key={item.label} className="flex items-start gap-3">
-              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand flex-shrink-0" />
-              <div>
-                <p className="text-sm font-semibold text-ink">{item.label}</p>
-                <p className="text-xs text-muted mt-0.5">{item.note}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+    <div className="relative overflow-hidden border-y border-brand-dark/40 bg-brand-deep py-4">
+      <div className="flex w-max animate-marquee">
+        <Row />
+        <Row aria-hidden="true" />
       </div>
     </div>
   );
